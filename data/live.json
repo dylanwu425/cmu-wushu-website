@@ -338,7 +338,22 @@
       "location": "Cohon Center, Activities Room"
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "title": "DS Day1",
+      "start": "2026-12-04T20:00:00-05:00",
+      "end": "2026-12-04T22:00:00-05:00",
+      "allDay": false,
+      "location": null
+    },
+    {
+      "title": "DS Day2",
+      "start": "2026-12-05T20:00:00-05:00",
+      "end": "2026-12-05T22:00:00-05:00",
+      "allDay": false,
+      "location": null
+    }
+  ],
   "stats": {
     "years": 4,
     "performances": 16,
