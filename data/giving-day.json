@@ -18,6 +18,8 @@
   "challenge": {
     "on": true,
     "aside": false,
+    "startsAt": "2026-11-30T00:00:00-05:00",
+    "_startsAt": "When CMU's matching actually begins. It ran ahead of the day in 2026: the match was live on 30 Nov, the day before Giving CMU Day itself. Optional; leave it out and the matching is assumed to start with the day. While now is between this and closesAt, the line under the Give button reads that the matches and challenges are running now instead of naming a date, because waiting for the match was the only reason anyone had to put a gift off. Re-run the script to move the page between those two states.",
     "minGift": 5,
     "prizes": [],
     "_minGift": "$5 — confirmed in CMU's FY27 training deck, which states a $5 minimum both for the site itself and for being counted toward any match or challenge.",

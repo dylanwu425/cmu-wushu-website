@@ -80,7 +80,24 @@ def load():
     else:
         cfg["givingOpensAt_dt"] = cfg["opensAt_dt"]
 
+    # Optional: when CMU's matching actually begins. It can run ahead of the
+    # day. Absent, the matching is assumed to start with the day.
+    raw = ((cfg.get("challenge") or {}).get("startsAt") or "").strip()
+    if raw:
+        try:
+            cfg["matchStartsAt_dt"] = dt.datetime.fromisoformat(raw)
+        except ValueError:
+            die("challenge.startsAt is not an ISO timestamp like 2026-11-30T00:00:00-05:00")
+    else:
+        cfg["matchStartsAt_dt"] = cfg["opensAt_dt"]
+
     return cfg
+
+
+def match_live(cfg):
+    """True once CMU's matching has begun and before the campaign closes."""
+    now = dt.datetime.now(cfg["matchStartsAt_dt"].tzinfo)
+    return cfg["matchStartsAt_dt"] <= now <= cfg["closesAt_dt"]
 
 
 def giving_open(cfg):
@@ -515,10 +532,13 @@ def build(cfg):
         # anything in particular.
         hero_cta = '<a class="gd-btn" href="#give">Give</a>'
         if on:
-            # Giving is open now, but CMU only runs the matching on the day
-            # itself, and that is the one reason to wait rather than give now.
-            hero_cta += ('\n  <span class="gd-cta-note">CMU&rsquo;s matches and '
-                         'challenges start on %s.</span>' % esc(date_text)) 
+            # Waiting for the match was the only reason to put a gift off, so
+            # the moment the matching is running the note has to say so
+            # rather than still pointing at a date.
+            note = ("CMU&rsquo;s matches and challenges are running now."
+                    if match_live(cfg)
+                    else "CMU&rsquo;s matches and challenges start on %s." % esc(date_text))
+            hero_cta += '\n  <span class="gd-cta-note">%s</span>' % note 
     else:
         hero_cta = cta("hero", "")
     page = put(page, "GD:CTA-HERO",
