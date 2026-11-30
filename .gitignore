@@ -56,3 +56,6 @@ data/members.csv
 
 # Log from the scheduled Giving Day sync (local only).
 .giving-day-sync.log
+
+# Screenshots and logs the Playwright MCP browser drops here.
+.playwright-mcp/
