@@ -678,8 +678,13 @@ def build(cfg):
         read = people(donors)
     elif raised:
         read = ""
-    else:
+    elif not giving_open(cfg):
         read = "Giving opens %s" % esc(date_text)
+    else:
+        # Giving is open and nothing has come in yet. The bar already reads
+        # "$0 of $2,000", which says that by itself; a line underneath
+        # explaining the zero would only be the page apologising for it.
+        read = ""
 
     people_line = ('\n      <p class="gd-bar__read">%s</p>' % read) if read else ""
 
