@@ -90,14 +90,26 @@ def scrape():
             page.wait_for_timeout(3500)          # the figures arrive with the JS
             text = page.inner_text("body")
             status = resp.status if resp else "?"
+            # The names live under "Most Recent Donors" inside the Donors
+            # section. Not the h3s on the page: those are the advocates, the
+            # match blurbs and the cookie dialog, which is how an earlier
+            # version of this came back with 13 candidates for 4 donors.
             names = page.evaluate("""() => {
-                var out = [];
-                document.querySelectorAll('h3, .leaderboard-row td, .donor-name')
-                  .forEach(function (n) {
-                    var t = (n.textContent || '').trim();
-                    if (t && t.length < 60) out.push(t);
-                  });
-                return out;
+                var head = Array.prototype.slice
+                    .call(document.querySelectorAll('h2, h3'))
+                    .filter(function (e) {
+                        return /^Donors\\b/i.test((e.textContent || '').trim());
+                    })[0];
+                if (!head) return [];
+                var sec = head.closest('section') ||
+                          head.parentElement.parentElement;
+                var txt = sec.innerText || '';
+                var mark = 'Most Recent Donors';
+                var at = txt.indexOf(mark);
+                if (at === -1) return [];
+                return txt.slice(at + mark.length).split('\\n')
+                          .map(function (s) { return s.trim(); })
+                          .filter(Boolean);
             }""")
         finally:
             browser.close()
@@ -119,11 +131,16 @@ def scrape():
 
 
 def pick_names(names, donors):
-    """Only the ones that look like a donor wall, and only if the whole wall
-    came back. Anonymous on CMU stays anonymous here."""
-    skip = re.compile(r"about|donor|advocate|match|challenge|update|share|"
-                      r"become|give|cookie|story|support", re.I)
-    clean = [n for n in names if not skip.search(n)]
+    """The wall, but only if all of it came back. Anonymous on CMU stays
+    anonymous here, which is the whole of the promise the page makes.
+
+    The count is the guard that matters: CMU shows a limited number under
+    "Most Recent Donors", so once there are more donors than it lists, these
+    will not match and the wall is left alone rather than published short.
+    No keyword filtering -- a list of real names is no place to be guessing
+    which of them look like labels."""
+    buttons = {"view all donors", "donor affiliations", "most recent donors"}
+    clean = [n for n in names if n.lower() not in buttons and len(n) < 60]
     if donors and len(clean) == donors:
         return [{"name": n} for n in clean]
     return None
