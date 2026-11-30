@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""
+Pull the live totals for the club's Giving CMU Day campaign and put them on
+the page.
+
+CMU runs the day on GiveCampus, which refuses plain HTTP clients -- curl and
+every scripted fetch get a 403 -- so this drives a real headless browser.
+That is also why it lives in CI rather than in anyone's shell.
+
+    python3 scripts/giving_day_sync.py            # fetch, write, re-stamp
+    python3 scripts/giving_day_sync.py --dry-run  # say what it would write
+
+What it writes: `raised`, `donors`, and `donorNames` in data/giving-day.json,
+then re-runs the stamper. Nothing else in that file is touched.
+
+What it refuses to write, because this is a donation page and a wrong number
+is worse than a stale one:
+
+  * anything at all if either figure fails to parse
+  * a total LOWER than the one already on the page, unless the campaign has
+    closed. A half-rendered page reads as $0, and $0 must never land on top
+    of a real total.
+  * names, unless exactly as many came back as the donor count says there
+    are. A short list would quietly drop somebody.
+
+Outside the campaign window it exits straight away, so the schedule can stay
+switched on after the day without doing anything.
+"""
+import argparse
+import datetime as dt
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+CONFIG = os.path.join(ROOT, "data", "giving-day.json")
+PAGE_URL = ("https://givenow.cmu.edu/schools/CarnegieMellonUniversity/"
+            "giving-cmu-day-2026/pages/student-organizations/wushu")
+GRACE_DAYS = 2          # keep syncing a little past the close for late gifts
+
+
+def load():
+    with io.open(CONFIG, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def in_window(cfg):
+    closes = dt.datetime.fromisoformat(cfg["closesAt"])
+    opens = dt.datetime.fromisoformat(cfg.get("givingOpensAt") or cfg["opensAt"])
+    now = dt.datetime.now(closes.tzinfo)
+    return opens <= now <= closes + dt.timedelta(days=GRACE_DAYS), now > closes
+
+
+def scrape():
+    """(raised, donors, names) from the club's campaign page, or None."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        sys.exit("needs playwright: pip install playwright && playwright install chromium")
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(viewport={"width": 1280, "height": 1000})
+        try:
+            page.goto(PAGE_URL, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_timeout(3500)          # the figures arrive with the JS
+            text = page.inner_text("body")
+            names = page.evaluate("""() => {
+                var out = [];
+                document.querySelectorAll('h3, .leaderboard-row td, .donor-name')
+                  .forEach(function (n) {
+                    var t = (n.textContent || '').trim();
+                    if (t && t.length < 60) out.push(t);
+                  });
+                return out;
+            }""")
+        finally:
+            browser.close()
+
+    money = re.search(r"\$([\d,]+)\s+Donated", text)
+    count = re.search(r"(\d[\d,]*)\s+Donors", text)
+    if not money or not count:
+        return None
+    raised = int(money.group(1).replace(",", ""))
+    donors = int(count.group(1).replace(",", ""))
+    return raised, donors, names
+
+
+def pick_names(names, donors):
+    """Only the ones that look like a donor wall, and only if the whole wall
+    came back. Anonymous on CMU stays anonymous here."""
+    skip = re.compile(r"about|donor|advocate|match|challenge|update|share|"
+                      r"become|give|cookie|story|support", re.I)
+    clean = [n for n in names if not skip.search(n)]
+    if donors and len(clean) == donors:
+        return [{"name": n} for n in clean]
+    return None
+
+
+def write(cfg_text, raised, donors, people):
+    def num(field, value):
+        pat = r'("%s":\s*)\d+' % field
+        assert re.search(pat, cfg_text), field
+        return re.sub(pat, lambda m: m.group(1) + str(value), cfg_text, count=1)
+
+    out = num("raised", raised)
+    out = re.sub(r'("donors":\s*)\d+', lambda m: m.group(1) + str(donors), out, count=1)
+    if people is not None:
+        body = json.dumps(people, ensure_ascii=False)
+        out = re.sub(r'("donorNames":\s*)\[[^\]]*\]',
+                     lambda m: m.group(1) + body, out, count=1)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    cfg = load()
+    live, closed = in_window(cfg)
+    if not live:
+        print("outside the campaign window; nothing to do")
+        return
+
+    got = scrape()
+    if not got:
+        print("could not read the figures off the campaign page; left as they were")
+        return
+    raised, donors, names = got
+
+    was_r, was_d = int(cfg.get("raised") or 0), int(cfg.get("donors") or 0)
+    if not closed and (raised < was_r or donors < was_d):
+        print("read $%d/%d donors, which is BELOW the stored $%d/%d. "
+              "Treating it as a bad read and changing nothing."
+              % (raised, donors, was_r, was_d))
+        return
+
+    people = pick_names(names, donors)
+    if people is None and donors:
+        print("donor names did not come back cleanly (%d candidates for %d donors); "
+              "leaving the wall alone" % (len(names), donors))
+
+    if raised == was_r and donors == was_d and people is None:
+        print("no change: $%d from %d" % (raised, donors))
+        return
+
+    print("$%d from %d donor(s)%s"
+          % (raised, donors, " + %d names" % len(people) if people else ""))
+    if args.dry_run:
+        print("(dry run, nothing written)")
+        return
+
+    with io.open(CONFIG, encoding="utf-8") as fh:
+        text = fh.read()
+    out = write(text, raised, donors, people)
+    json.loads(out)                                  # must still parse
+    with io.open(CONFIG, "w", encoding="utf-8") as fh:
+        fh.write(out)
+    subprocess.check_call([sys.executable,
+                           os.path.join(HERE, "giving_day.py")])
+
+
+if __name__ == "__main__":
+    main()

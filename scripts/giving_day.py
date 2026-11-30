@@ -487,7 +487,10 @@ def build(cfg):
                indent('<p class="gd-lede">\n  %s\n</p>' % lede, 10))
 
     # ---- the countdown
-    if closed:
+    # A clock counting down to a day you can already give on is telling the
+    # visitor to wait for something that is not coming. Off once the campaign
+    # is closed, and off whenever the config says so.
+    if closed or not cfg.get("countdown", True):
         page = put(page, "GD:COUNTDOWN", "\n          ")
     else:
         page = put(page, "GD:COUNTDOWN", indent("""

@@ -1,0 +1,81 @@
+# Keeps the Giving Day page's totals in step with CMU's campaign page.
+#
+# CMU runs the day on GiveCampus, which answers plain HTTP clients with a
+# 403, so this drives a headless browser. That is slow to set up, so the
+# first step is a cheap date check and everything after it is skipped
+# outside the campaign window -- the schedule can stay on all year.
+#
+# On demand: GitHub -> Actions -> "Sync Giving Day totals" -> Run workflow.
+name: Sync Giving Day totals
+
+on:
+  schedule:
+    # Every half hour, on :09 and :39. Off the hour on purpose: GitHub
+    # queues jobs scheduled on the hour and runs them late.
+    - cron: "9,39 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Never two at once: they would both read, both write, and race the push.
+concurrency:
+  group: giving-day-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Is the campaign running?
+        id: window
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as dt, json
+          c = json.load(open("data/giving-day.json"))
+          closes = dt.datetime.fromisoformat(c["closesAt"])
+          opens = dt.datetime.fromisoformat(c.get("givingOpensAt") or c["opensAt"])
+          now = dt.datetime.now(closes.tzinfo)
+          live = opens <= now <= closes + dt.timedelta(days=2)
+          print("active=%s" % ("true" if live else "false"))
+          PY
+
+      - name: Set up Python
+        if: steps.window.outputs.active == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache the browser
+        if: steps.window.outputs.active == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-v1
+
+      - name: Install Playwright
+        if: steps.window.outputs.active == 'true'
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Read the totals off CMU's page
+        if: steps.window.outputs.active == 'true'
+        run: python3 scripts/giving_day_sync.py
+
+      - name: Commit and push if anything changed
+        if: steps.window.outputs.active == 'true'
+        run: |
+          if [ -n "$(git status --porcelain data/giving-day.json giving-day.html)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/giving-day.json giving-day.html
+            git commit -m "Giving Day: totals from CMU [skip ci]"
+            git push
+            echo "### Totals updated" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No change in the totals."
+          fi
