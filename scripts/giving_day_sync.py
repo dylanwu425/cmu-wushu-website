@@ -5,7 +5,13 @@ the page.
 
 CMU runs the day on GiveCampus, which refuses plain HTTP clients -- curl and
 every scripted fetch get a 403 -- so this drives a real headless browser.
-That is also why it lives in CI rather than in anyone's shell.
+
+RUN IT FROM A NORMAL MACHINE, not from CI. GiveCampus sits behind Cloudflare
+bot protection, and a GitHub runner is served a security interstitial rather
+than the page however real its browser is (checked 30 Nov 2026, run
+46523226814). A laptop on an ordinary connection is let through.
+
+    pip install playwright && python -m playwright install chromium
 
     python3 scripts/giving_day_sync.py            # fetch, write, re-stamp
     python3 scripts/giving_day_sync.py --dry-run  # say what it would write
