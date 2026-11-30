@@ -69,7 +69,21 @@ def scrape():
         sys.exit("needs playwright: pip install playwright && playwright install chromium")
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        # The Google Chrome that is installed on this machine, with a real
+        # window, because nothing else gets the page. Measured on one machine
+        # within the same minute, on this exact URL:
+        #
+        #   Chrome, window open   HTTP 200, figures read
+        #   Chrome, headless      HTTP 403, Cloudflare interstitial
+        #   bundled headless      HTTP 403, Cloudflare interstitial
+        #
+        # So the window is not optional, and this will not work over ssh or
+        # on a locked screen. It is opened off the side of the display so it
+        # does not take focus; that is a window position, nothing cleverer.
+        browser = pw.chromium.launch(
+            channel="chrome",
+            headless=False,
+            args=["--window-position=-2400,-2400", "--window-size=1280,1000"])
         page = browser.new_page(viewport={"width": 1280, "height": 1000})
         try:
             resp = page.goto(PAGE_URL, wait_until="domcontentloaded", timeout=45000)
