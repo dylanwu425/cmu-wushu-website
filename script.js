@@ -392,9 +392,57 @@
     nodes.forEach(function (node) { io.observe(node); });
   }
 
+  /* ------------------------------------------------------------------
+     Images arriving
+
+     A photograph goes from an empty grey box to fully present in one
+     frame. The box is the right size already, so nothing jumps, but the
+     picture lands with a snap that reads as the page stuttering rather
+     than loading.
+
+     Anything not already decoded fades up instead. Three things are left
+     alone: an image the browser already has, because a fade on every
+     navigation is a tax rather than a nicety; an image the stylesheet is
+     already fading for its own reasons, which it owns and we would fight
+     over (the hover twin on a tier card, the second photo on a member
+     card); and every image at all when the visitor has asked for less
+     motion.
+     ------------------------------------------------------------------ */
+
+  function imageFades() {
+    if (calm) return;
+
+    Array.prototype.forEach.call(document.images, function (img) {
+      if (img.complete && img.naturalWidth > 0) return;
+      if (getComputedStyle(img).opacity !== "1") return;
+
+      img.classList.add("img-wait");
+
+      var arrive = function () {
+        // The transition is armed one frame before the value changes, and
+        // both classes come off once it has run. Nothing is left behind: a
+        // finished animation with `forwards` would pin opacity at 1 and
+        // quietly outrank .officer__photo.is-turning, which needs to take
+        // the same photograph back to 0.
+        img.classList.add("img-in");
+        window.requestAnimationFrame(function () {
+          img.classList.remove("img-wait");
+        });
+        var settle = function () { img.classList.remove("img-in"); };
+        img.addEventListener("transitionend", settle, { once: true });
+        window.setTimeout(settle, 900);
+      };
+      // error as well as load: a picture that never comes must not leave a
+      // hole where the stylesheet is holding it at zero.
+      img.addEventListener("load", arrive, { once: true });
+      img.addEventListener("error", arrive, { once: true });
+    });
+  }
+
   ready(function () {
     buildHero();
     reveals();
+    imageFades();
   });
 })();
 

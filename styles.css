@@ -2724,6 +2724,18 @@ a.nav__join:active,
 .btn--outline:focus-visible::after { opacity: 1; }
 
 
+/* ---------- 10a-ii. Photographs arriving --------------------------------
+   Set by script.js on images the browser does not already have. Without
+   JavaScript neither class is ever applied and every picture is simply
+   visible, which is the behaviour to fall back to. */
+
+.img-wait { opacity: 0; }
+
+/* Carries the transition and no value of its own, so while it is on it
+   cannot outrank any other rule, and script.js takes it off again once the
+   picture has arrived. */
+.img-in { transition: opacity 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
 /* ---------- 10b. Ink bloom: the home hero's photo blooms out of a blot ---------- */
 
 /* ==========================================================================

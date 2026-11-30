@@ -386,13 +386,13 @@ def card(person):
         out.append('            <button class="photo-swap" type="button" aria-pressed="false"')
         out.append(f'                    aria-label="Show {name}&rsquo;s other photo">')
         out.append(f'              <img class="photo-swap__img" src="images/members/{first}"')
-        out.append(f'                   alt="{name}" loading="lazy" width="{WIDTH}" height="{HEIGHT}">')
+        out.append(f'                   alt="{name}" loading="lazy" decoding="async" width="{WIDTH}" height="{HEIGHT}">')
         out.append(f'              <img class="photo-swap__img photo-swap__img--alt" src="images/members/{second}"')
-        out.append(f'                   alt="" loading="lazy" width="{WIDTH}" height="{HEIGHT}">')
+        out.append(f'                   alt="" loading="lazy" decoding="async" width="{WIDTH}" height="{HEIGHT}">')
         out.append('            </button>')
     elif first:
         out.append(f'            <img class="member__photo" src="images/members/{first}"')
-        out.append(f'                 alt="{name}" loading="lazy" width="{WIDTH}" height="{HEIGHT}">')
+        out.append(f'                 alt="{name}" loading="lazy" decoding="async" width="{WIDTH}" height="{HEIGHT}">')
     else:
         out.append(f'            <span class="member__seal" aria-hidden="true">{esc(person["initials"])}</span>')
     out.append(f'            <h3>{name}</h3>')
@@ -407,7 +407,7 @@ def card(person):
         secret = person.get("secret")
         if secret and secret.get("file") and secret.get("found"):
             out.append(f'            <img class="secret-photo" src="images/members/{secret["file"]}"')
-            out.append(f'                 alt="{esc(secret.get("alt", ""))}" loading="lazy" hidden>')
+            out.append(f'                 alt="{esc(secret.get("alt", ""))}" loading="lazy" decoding="async" hidden>')
     if person.get("insta"):
         handle = esc(person["insta"].lstrip("@"))
         out.append(f'            <p class="member__insta"><a href="https://www.instagram.com/{handle}/" target="_blank" rel="noopener">@{handle}</a></p>')
