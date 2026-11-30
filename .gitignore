@@ -53,3 +53,6 @@ data/members.csv
 # Third-party skill packs (emilkowalski/skills, pbakaus/impeccable).
 # Vendored locally so they work in this repo; not ours to republish.
 .claude/skills/
+
+# Log from the scheduled Giving Day sync (local only).
+.giving-day-sync.log
