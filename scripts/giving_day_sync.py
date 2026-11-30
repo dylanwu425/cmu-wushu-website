@@ -66,9 +66,10 @@ def scrape():
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1280, "height": 1000})
         try:
-            page.goto(PAGE_URL, wait_until="domcontentloaded", timeout=45000)
+            resp = page.goto(PAGE_URL, wait_until="domcontentloaded", timeout=45000)
             page.wait_for_timeout(3500)          # the figures arrive with the JS
             text = page.inner_text("body")
+            status = resp.status if resp else "?"
             names = page.evaluate("""() => {
                 var out = [];
                 document.querySelectorAll('h3, .leaderboard-row td, .donor-name')
@@ -84,6 +85,13 @@ def scrape():
     money = re.search(r"\$([\d,]+)\s+Donated", text)
     count = re.search(r"(\d[\d,]*)\s+Donors", text)
     if not money or not count:
+        # Say what came back instead of just failing: a 403 and a changed
+        # heading look identical from the outside, and only one of them is
+        # worth rewriting this script for.
+        flat = " | ".join(line.strip() for line in text.splitlines() if line.strip())
+        print("HTTP %s, %d characters of text, $ found: %s, Donors found: %s"
+              % (status, len(text), bool(money), bool(count)))
+        print("first 400: %s" % flat[:400])
         return None
     raised = int(money.group(1).replace(",", ""))
     donors = int(count.group(1).replace(",", ""))
