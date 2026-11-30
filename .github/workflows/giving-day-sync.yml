@@ -1,18 +1,24 @@
 # Keeps the Giving Day page's totals in step with CMU's campaign page.
 #
-# CMU runs the day on GiveCampus, which answers plain HTTP clients with a
-# 403, so this drives a headless browser. That is slow to set up, so the
-# first step is a cheap date check and everything after it is skipped
-# outside the campaign window -- the schedule can stay on all year.
+# NOT ON A SCHEDULE, and here is why. CMU runs the day on GiveCampus, which
+# sits behind Cloudflare bot protection. A GitHub runner gets a 403 and an
+# interstitial -- "Performing security verification ... protect against
+# malicious bots" -- not the campaign page, no matter that it is driving a
+# real headless Chromium. Verified on run 46523226814, 30 Nov 2026.
 #
-# On demand: GitHub -> Actions -> "Sync Giving Day totals" -> Run workflow.
+# So the schedule came off rather than firing every half hour into a wall.
+# The same script DOES work from a normal machine on a normal connection,
+# which is where scripts/giving_day_sync.py is meant to be run:
+#
+#     pip install playwright && python -m playwright install chromium
+#     python3 scripts/giving_day_sync.py
+#
+# This button is kept in case CMU's protection is ever relaxed: run it once
+# and read the log. If it still reports HTTP 403 and a security check,
+# nothing has changed and the answer is still to run it locally.
 name: Sync Giving Day totals
 
 on:
-  schedule:
-    # Every half hour, on :09 and :39. Off the hour on purpose: GitHub
-    # queues jobs scheduled on the hour and runs them late.
-    - cron: "9,39 * * * *"
   workflow_dispatch:
 
 permissions:
