@@ -34,7 +34,7 @@
     "on": true,
     "pageName": "Giving Day 2026"
   },
-  "donorNames": [{"name": "OCA Pittsburgh"}, {"name": "Wei Wu"}, {"name": "Dylan Wu"}, {"name": "Johanna Qiu"}, {"name": "Anonymous"}],
+  "donorNames": [{"name": "Preston Steimel"}, {"name": "OCA Pittsburgh"}, {"name": "Wei Wu"}, {"name": "Dylan Wu"}, {"name": "Johanna Qiu"}, {"name": "Anonymous"}],
   "_donorNames": "The wall of people who gave, shown on the page itself. Each entry is {\"name\": \"...\"} and may carry {\"amount\": 50}. Names come from CMU's own campaign page, where they are already public, and somebody who gave anonymously there arrives here as \"Anonymous\" — which is the only thing CMU publishes for them, so the choice they made on CMU's form is the choice that holds here. IMPORTANT: GiveCampus does NOT publish what anybody gave. There is no public amount to scrape, so \"amount\" only ever comes from the club's own gift report from CMU, typed in by hand. Any donor carrying an amount is ranked above those without, highest first, and the wall turns into a ranked list with the figures out to the right; with no amounts at all it is a run of names in the order CMU lists them, newest first. Empty, the panel invites the first gift instead.",
   "_legacy": "A short panel between the tiers and 'where it goes' promising that everyone who gives is named on a page here afterwards, and the same panel in the past tense once the day is closed. 'pageName' is what that page will be called; leave it empty and it falls back to the campaign name and the year. Set on=false and the panel disappears. THIS IS A PROMISE TO PUBLISH PEOPLE'S NAMES: the panel says names only, and that anyone who asks is left off. Keep both of those true, and build the page afterwards \u2014 a promise on a donation page that nobody keeps is worse than never making it.",
   "video": {
@@ -56,10 +56,10 @@
     "_length": "Printed on the play button, e.g. '2 min'. Leave empty to print no running time."
   },
   "goalDollars": 2000,
-  "raised": 1438,
+  "raised": 1938,
   "_goalDollars": "The headline number on the progress bar. The club raised $1,090 in 2025, so $2,000 is a real but reachable stretch. 'raised' is updated by hand during the day.",
   "goalDonors": 40,
-  "donors": 5,
+  "donors": 6,
   "_goalDonors": "Secondary — printed as a line under the dollars, not as the headline. 2025: 10 donors. 40 is four times that and still honest; the challenge winners are well into the hundreds and we are not chasing them. Set to 0 to hide the people count entirely.",
   "tiers": [
     {
