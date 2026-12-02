@@ -513,6 +513,13 @@ def build(cfg):
     # ---- donate buttons. One helper, because the pending state has to look
     #      the same everywhere or the page looks half-finished.
     def cta(placement, label, amount=None, cls="gd-btn"):
+        # A closed page asks for nothing. The hero and the closing band say
+        # so in their own words; everything else that would have been a
+        # donate button simply is not one, because "Give" sitting under
+        # "Giving CMU Day 2026 is over" sends people to a form for a day
+        # that has finished.
+        if closed:
+            return ""
         url = donate_url(cfg, placement, amount)
         if url:
             return '<a class="%s" href="%s" target="_blank" rel="noopener">%s</a>' % (
@@ -830,8 +837,7 @@ def build(cfg):
             '%s'
             '%s'
             '  <span class="gd-tier__amount">%s</span>\n'
-            '  <div class="gd-tier__body">\n%s  </div>\n'
-            '  %s\n'
+            '%s%s'
             '</li>' % (
                 " gd-tier--flagged" if flagged else "",
                 " gd-tier--shot" if photo else "",
@@ -839,8 +845,15 @@ def build(cfg):
                 ('  <span class="gd-tier__flag">%s</span>\n' % esc(tier["flag"])) if flagged else "",
                 figure,
                 money(amount),
-                pad(body, 2),
-                cta("tier-%d" % amount, "Give", amount, cls="gd-tier__btn"),
+                # The body stays even when it is empty while the page is
+                # live: .gd-tier is a three-row grid and that empty div is
+                # carrying a row and a gap that the spacing is tuned around.
+                # On a closed page there is no button under it either, so
+                # the pair of them go together and nothing is left hanging.
+                ('  <div class="gd-tier__body">\n%s  </div>\n' % pad(body, 2))
+                if (body or not closed) else "",
+                ('  %s\n' % button) if (button := cta("tier-%d" % amount, "Give",
+                                                     amount, cls="gd-tier__btn")) else "",
             ))
     page = put(page, "GD:TIERS",
                indent('<ul class="gd-tiers">\n%s\n</ul>'
