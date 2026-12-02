@@ -56,10 +56,10 @@
     "_length": "Printed on the play button, e.g. '2 min'. Leave empty to print no running time."
   },
   "goalDollars": 2000,
-  "raised": 2598,
+  "raised": 2798,
   "_goalDollars": "The headline number on the progress bar. The club raised $1,090 in 2025, so $2,000 is a real but reachable stretch. 'raised' is updated by hand during the day.",
   "goalDonors": 40,
-  "donors": 13,
+  "donors": 14,
   "_goalDonors": "Secondary — printed as a line under the dollars, not as the headline. 2025: 10 donors. 40 is four times that and still honest; the challenge winners are well into the hundreds and we are not chasing them. Set to 0 to hide the people count entirely.",
   "tiers": [
     {
