@@ -59,3 +59,6 @@ data/members.csv
 
 # Screenshots and logs the Playwright MCP browser drops here.
 .playwright-mcp/
+
+# Scratch renders from image work. Never meant to ship.
+_*.png
