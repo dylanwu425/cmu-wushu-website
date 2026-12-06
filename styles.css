@@ -1708,7 +1708,7 @@ html[data-page="schedule"] .page-hero::before {
   background-image:
     linear-gradient(180deg, rgba(16, 15, 13, 0.8) 0%, rgba(16, 15, 13, 0) 24%),
     linear-gradient(90deg, rgba(16, 15, 13, 0.88) 0%, rgba(16, 15, 13, 0.5) 45%, rgba(16, 15, 13, 0.15) 100%),
-    url("images/ds-2026/web/dscf6218.jpg");
+    url("images/ds-dec-2026/web/fans-aloft.jpg");
   background-position: center, center, 65% 50%;
 }
 /* The events banner holds one moment of the December Dancers Symposium under
@@ -1719,10 +1719,15 @@ html[data-page="schedule"] .page-hero::before {
    The second image rides on ::after with the same gradients over it, so the
    headline keeps its contrast all the way through the dissolve rather than
    only at one end of it. */
+/* Lighter on the left than the other banners. The moment this picture is
+   here for is a spotlight finding one dancer at the left of the stage, and
+   the standard scrim — 86% black exactly there — put him out. It is pulled
+   back to 0.62 and made to fade sooner, which still carries the headline
+   because the headline is large, pale and has its own shadow. */
 html[data-page="events"] .page-hero::before {
   background-image:
     linear-gradient(180deg, rgba(16, 15, 13, 0.8) 0%, rgba(16, 15, 13, 0) 24%),
-    linear-gradient(90deg, rgba(16, 15, 13, 0.86) 0%, rgba(16, 15, 13, 0.5) 45%, rgba(16, 15, 13, 0.12) 100%),
+    linear-gradient(90deg, rgba(16, 15, 13, 0.62) 0%, rgba(16, 15, 13, 0.34) 38%, rgba(16, 15, 13, 0.1) 100%),
     url("images/ds-dec-2026/web/banner-a.jpg");
   background-position: center, center, 50% 46%;
 }
@@ -1735,9 +1740,13 @@ html[data-page="events"] .page-hero::after {
   background-color: var(--night-2);
   background-repeat: no-repeat;
   background-size: cover;
+  /* The same deckled mask ::before wears. Without it the second picture is
+     a plain rectangle, and the banner changes shape as it dissolves. */
+  -webkit-mask: var(--banner-mask) center top / max(100%, 1100px) 100% no-repeat;
+  mask: var(--banner-mask) center top / max(100%, 1100px) 100% no-repeat;
   background-image:
     linear-gradient(180deg, rgba(16, 15, 13, 0.8) 0%, rgba(16, 15, 13, 0) 24%),
-    linear-gradient(90deg, rgba(16, 15, 13, 0.86) 0%, rgba(16, 15, 13, 0.5) 45%, rgba(16, 15, 13, 0.12) 100%),
+    linear-gradient(90deg, rgba(16, 15, 13, 0.62) 0%, rgba(16, 15, 13, 0.34) 38%, rgba(16, 15, 13, 0.1) 100%),
     url("images/ds-dec-2026/web/banner-b.jpg");
   background-position: center, center, 50% 46%;
   opacity: 0;
