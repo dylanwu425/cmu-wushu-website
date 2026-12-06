@@ -1717,7 +1717,7 @@ html[data-page="events"] .page-hero::before {
     linear-gradient(180deg, rgba(16, 15, 13, 0.7) 0%, rgba(16, 15, 13, 0) 26%),
     linear-gradient(90deg, rgba(16, 15, 13, 0.72) 0%, rgba(16, 15, 13, 0.4) 42%, rgba(16, 15, 13, 0.08) 100%),
     url("images/ds-dec-2026/web/banner-events.jpg");
-  background-position: center, center, 50% 74%;
+  background-position: center, center, 50% 92%;
 }
 
 /* The schedule banner is the scuffle, and it dissolves: one moment of it
@@ -1812,31 +1812,13 @@ html[data-page="contact"] .page-hero::before {
   margin-bottom: 1.4rem;
   background: var(--gold);
 }
-/* The page's name brushed vertically over the photo. */
-.page-hero .container::after {
-  position: absolute;
-  right: 1.25rem;
-  bottom: 0;
-  writing-mode: vertical-rl;
-  white-space: nowrap;
-  font-family: var(--font-brush);
-  font-size: clamp(3.4rem, 8.5vw, 7.5rem);
-  line-height: 1;
-  color: var(--paper);
-  opacity: 0.92;
-  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
-  pointer-events: none;
-}
-html[data-page="about"]    .page-hero .container::after { content: "关于"; }
-html[data-page="schedule"] .page-hero .container::after { content: "日程"; }
-html[data-page="events"]   .page-hero .container::after { content: "活动"; }
-html[data-page="booking"]  .page-hero .container::after { content: "演出"; }
-html[data-page="contact"]  .page-hero .container::after { content: "加入"; }
+/* The page name used to be brushed vertically over the banner here. It is
+   off: on a photograph of people it sat on them. */
 
 @media (max-width: 720px) {
   .page-hero { min-height: 340px; }
-  .page-hero h1, .page-hero p { padding-right: 4.2rem; }
-  .page-hero .container::after { right: 1rem; }
+  /* The right-hand padding here was holding the text clear of the brushed
+     page name, which has gone with it. */
   .page-hero::before { background-size: cover, cover, auto 115%; }
 }
 

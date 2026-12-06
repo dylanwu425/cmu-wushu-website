@@ -61,7 +61,17 @@ from ONE rectangle so the stage does not slide under the dissolve:
   1. both levelled by their own angle, above
   2. DSCF1617 registered onto DSCF1616 by phase correlation -- it sat about
      13px right and 8px up at full size, so the camera had barely moved
-  3. one crop box, 5108 x 2270 at (0, 905), applied to both
+  3. one crop box, 5108 x 2270 at (350, 905), applied to both. It starts
+     350px in rather than at the frame edge so the spotlit dancer sits
+     further left, clear of the headline; measured on the page, the lit
+     circle begins at source x558, so the window stops short of him
+  3b. banner-b only: a local exposure lift on that circle, +60% falling off
+     over a 482px radius with a little gamma in the shadows, so he reads at
+     a glance. Centre and radius are found from the glow itself (blur hard,
+     then take everything well above the wall around it -- thresholding for
+     the hottest pixels alone finds a 63px hot spot and does nothing). It
+     took the spotlight from 104 to 133 mean and left the rest of the frame
+     at 40.9
   4. 2000 x 889 out, which is 2.25:1 and wide enough that `cover` does not
      eat the dancers on a wide screen
 
