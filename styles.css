@@ -1717,7 +1717,7 @@ html[data-page="events"] .page-hero::before {
     linear-gradient(180deg, rgba(16, 15, 13, 0.7) 0%, rgba(16, 15, 13, 0) 26%),
     linear-gradient(90deg, rgba(16, 15, 13, 0.72) 0%, rgba(16, 15, 13, 0.4) 42%, rgba(16, 15, 13, 0.08) 100%),
     url("images/ds-dec-2026/web/banner-events.jpg");
-  background-position: center, center, 50% 42%;
+  background-position: center, center, 50% 58%;
 }
 
 /* The schedule banner is the scuffle, and it dissolves: one moment of it
@@ -1731,8 +1731,8 @@ html[data-page="events"] .page-hero::before {
    headline is large and pale and carries at this weight. */
 html[data-page="schedule"] .page-hero::before {
   background-image:
-    linear-gradient(180deg, rgba(16, 15, 13, 0.62) 0%, rgba(16, 15, 13, 0) 26%),
-    linear-gradient(90deg, rgba(16, 15, 13, 0.5) 0%, rgba(16, 15, 13, 0.26) 38%, rgba(16, 15, 13, 0.06) 100%),
+    linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
+    linear-gradient(90deg, rgba(16, 15, 13, 0.34) 0%, rgba(16, 15, 13, 0.16) 36%, rgba(16, 15, 13, 0.02) 100%),
     url("images/ds-dec-2026/web/banner-a.jpg");
   background-position: center, center, 50% 46%;
 }
@@ -1750,8 +1750,8 @@ html[data-page="schedule"] .page-hero::after {
   -webkit-mask: var(--banner-mask) center top / max(100%, 1100px) 100% no-repeat;
   mask: var(--banner-mask) center top / max(100%, 1100px) 100% no-repeat;
   background-image:
-    linear-gradient(180deg, rgba(16, 15, 13, 0.62) 0%, rgba(16, 15, 13, 0) 26%),
-    linear-gradient(90deg, rgba(16, 15, 13, 0.5) 0%, rgba(16, 15, 13, 0.26) 38%, rgba(16, 15, 13, 0.06) 100%),
+    linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
+    linear-gradient(90deg, rgba(16, 15, 13, 0.34) 0%, rgba(16, 15, 13, 0.16) 36%, rgba(16, 15, 13, 0.02) 100%),
     url("images/ds-dec-2026/web/banner-b.jpg");
   background-position: center, center, 50% 46%;
   opacity: 0;
@@ -1767,22 +1767,6 @@ html[data-page="schedule"] .page-hero::after {
   100%      { opacity: 0; }
 }
 
-/* The headline steps aside on this one page.
-
-   The dancer the spotlight finds is at the far left of the stage and the
-   crop already starts at the edge of the frame, so he cannot be moved
-   right; measured on the page, the headline ran x150-706 and he sat at
-   x153-465, straight underneath it. Scrimming lighter made him visible
-   through the type, which is not the same as being able to see him.
-
-   So the type is indented past him instead, and only where there is width
-   to spare: below 900px the picture is cropped to the middle anyway and
-   he is not in it. */
-@media (min-width: 900px) {
-  html[data-page="schedule"] .page-hero .container {
-    padding-left: clamp(0rem, 24vw, 27rem);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html[data-page="schedule"] .page-hero::after { animation: none; opacity: 0; }
