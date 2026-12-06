@@ -1082,3 +1082,54 @@
       .catch(release);
   });
 })();
+
+
+/* ==========================================================================
+   Outbound clicks
+
+   The pageview is counted by the GoatCounter tag on each page. This adds
+   the four things a visitor can do that LEAVE the site, which a pageview
+   count cannot see: joining the Discord, opening the Instagram, mailing
+   somebody, and opening the calendar.
+
+   Each one is sent as a GoatCounter event and shows up in the dashboard as
+   its own row, "click-discord" and so on. Nothing is recorded about who
+   clicked: the same count call the pageview uses, which sets no cookie and
+   stays out of the way when the visitor's browser asks not to be tracked.
+
+   Clicks are not waited on. The browser is already following the link, and
+   a tracker is not a reason to make somebody wait for it.
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  var WATCH = [
+    [/^https?:\/\/(www\.)?discord\./i, "discord"],
+    [/^https?:\/\/(www\.)?instagram\./i, "instagram"],
+    [/^mailto:/i, "email"],
+    [/^https?:\/\/calendar\.google\./i, "calendar"]
+  ];
+
+  document.addEventListener("click", function (e) {
+    var link = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!link) return;
+
+    var href = link.getAttribute("href") || "";
+    var name = null;
+    for (var i = 0; i < WATCH.length; i++) {
+      if (WATCH[i][0].test(href)) { name = WATCH[i][1]; break; }
+    }
+    if (!name) return;
+
+    // Loaded async, so on a fast click it may not be here yet. Losing the
+    // odd event is the right trade against holding up the link.
+    if (!(window.goatcounter && window.goatcounter.count)) return;
+
+    window.goatcounter.count({
+      path: "click-" + name,
+      title: "Outbound: " + name,
+      event: true
+    });
+  }, true);
+})();
