@@ -1,6 +1,7 @@
 {
   "_comment": "The single source of truth for the Giving Day page. Edit ONLY this file, then run `python3 scripts/giving_day.py` to stamp the values into giving-day.html. Never hand-edit the regions marked GD: in the HTML — they get overwritten. See README section 12.",
   "status": "closed",
+  "linked": false,
   "_status": "draft = built but not linked anywhere and kept off Google. live = linked in the nav, in the sitemap, indexable. closed = page stays up, donate buttons become a thank-you. Use the publish/close commands rather than editing this by hand.",
   "name": "Giving CMU Day",
   "_name": "CMU's own name for the day. The university has run it every year since 2015, always on GivingTuesday.",

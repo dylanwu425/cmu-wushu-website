@@ -900,8 +900,14 @@ def build(cfg):
     else:
         page = put(page, "GD:STICKY", "\n  ")
 
-    # ---- noindex: on while in draft, off once live
-    if cfg["status"] == "draft":
+    # ---- noindex: on whenever nothing on the site points here, which is a
+    #      draft page and equally a finished one that has been unpublished.
+    #      Keyed to the same flag the strip and the sitemap entry are, so the
+    #      three cannot disagree about whether the page is on the site.
+    linked = cfg.get("linked")
+    if linked is None:
+        linked = cfg["status"] != "draft"
+    if not linked:
         if 'name="robots"' not in page:
             page = page.replace(
                 '  <title>',
@@ -1063,6 +1069,25 @@ def set_published(cfg, want_live, dry_run=False):
     return changed
 
 
+def set_linked(value, dry_run=False):
+    """Whether the rest of the site points at the page. Separate from status
+    on purpose: a finished campaign can stay finished and stop being linked,
+    which status alone cannot say."""
+    with open(CONFIG, encoding="utf-8") as fh:
+        src = fh.read()
+    word = "true" if value else "false"
+    if re.search(r'"linked":\s*(true|false)', src):
+        out = re.sub(r'("linked":\s*)(true|false)', r'\1%s' % word, src, count=1)
+    else:
+        out = re.sub(r'("status":\s*"[a-z]+",\n)',
+                     r'\1  "linked": %s,\n' % word, src, count=1)
+        if out == src:
+            die("could not add the linked field to data/giving-day.json")
+    if not dry_run:
+        with open(CONFIG, "w", encoding="utf-8") as fh:
+            fh.write(out)
+
+
 def set_status(status, dry_run=False):
     with open(CONFIG, encoding="utf-8") as fh:
         src = fh.read()
@@ -1107,9 +1132,20 @@ def main():
                 % long_date(cfg["closesAt_dt"]))
         set_status("live", args.dry_run)
         cfg["status"] = "live"
+        set_linked(True, args.dry_run)
+        cfg["linked"] = True
     elif args.unpublish:
-        set_status("draft", args.dry_run)
-        cfg["status"] = "draft"
+        # Taking the page off the site is not the same as rewinding the
+        # campaign. A closed page that gets unpublished stays closed: it
+        # keeps its thank-you and its totals and simply stops being linked.
+        # Sending it back to draft would put live donate buttons back on a
+        # page for a day that has already happened, which is what this did
+        # until 6 Dec 2026.
+        set_linked(False, args.dry_run)
+        cfg["linked"] = False
+        if cfg["status"] == "live":
+            set_status("draft", args.dry_run)
+            cfg["status"] = "draft"
     elif args.close:
         set_status("closed", args.dry_run)
         cfg["status"] = "closed"
@@ -1126,7 +1162,12 @@ def main():
     # the rest of the site, only when the live/draft state is being set
     others = []
     if args.publish or args.unpublish or args.close:
-        others = set_published(cfg, want_live=(cfg["status"] != "draft"),
+        # "linked" wins when it is there; without it the old rule stands, so
+        # a config written before this existed behaves exactly as it did.
+        linked = cfg.get("linked")
+        if linked is None:
+            linked = cfg["status"] != "draft"
+        others = set_published(cfg, want_live=bool(linked),
                                dry_run=args.dry_run)
 
     verb = "Would update" if args.dry_run else "Updated"
