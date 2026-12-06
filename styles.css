@@ -1755,15 +1755,33 @@ html[data-page="schedule"] .page-hero::after {
     url("images/ds-dec-2026/web/banner-b.jpg");
   background-position: center, center, 50% 46%;
   opacity: 0;
-  animation: ds-dissolve 16s ease-in-out infinite;
+  animation: ds-dissolve 9s ease-in-out infinite;
 }
 
-/* Long holds, short crossings: the stage lights changing during a number,
-   not a slideshow hurrying between two pictures. */
+/* Nine seconds round: about three and a half on each picture and a little
+   over a second to cross. Still a dissolve rather than a cut, but you no
+   longer have to wait on the page to see it happen. */
 @keyframes ds-dissolve {
-  0%, 44%   { opacity: 0; }
-  56%, 94%  { opacity: 1; }
+  0%, 38%   { opacity: 0; }
+  50%, 88%  { opacity: 1; }
   100%      { opacity: 0; }
+}
+
+/* The headline steps aside on this one page.
+
+   The dancer the spotlight finds is at the far left of the stage and the
+   crop already starts at the edge of the frame, so he cannot be moved
+   right; measured on the page, the headline ran x150-706 and he sat at
+   x153-465, straight underneath it. Scrimming lighter made him visible
+   through the type, which is not the same as being able to see him.
+
+   So the type is indented past him instead, and only where there is width
+   to spare: below 900px the picture is cropped to the middle anyway and
+   he is not in it. */
+@media (min-width: 900px) {
+  html[data-page="schedule"] .page-hero .container {
+    padding-left: clamp(0rem, 24vw, 27rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
