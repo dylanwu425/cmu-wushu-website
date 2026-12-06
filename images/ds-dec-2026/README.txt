@@ -27,15 +27,28 @@ locks onto dancers' shadows rather than architecture and disagreed with both.
 Cropping
 --------
 
-16:9 at 1600px wide. The carousel takes its shape per gallery now and
-this one runs wide: a stage holds its performers in a long line, and 3:2
-cannot take the whole of one without cutting the ends off it. The top of each crop is the top of
-the lit back wall, found on the middle of the frame against a high threshold:
-measured against a low one, a single shaft of light into the rafters drags the
-crop upward and leaves a band of black across the picture, which is what it
-did to the fan solo before the rule was tightened. The bottom stops where the
-audience silhouettes begin. Horizontally each is centred on the brightness
-centroid, which on a dark stage is the dancers.
+16:9 at 1600px wide. The carousel takes its shape per gallery now and this one
+runs wide: a stage holds its performers in a long line, and 3:2 cannot take the
+whole of one without cutting the ends off it.
+
+Each crop is set from where the performers actually are, read off the frames
+by eye. Three automatic attempts were thrown out first and are worth naming so
+nobody tries them again: centring on the brightness centroid pulls to the
+middle of a long line and cuts both ends off it; a Sobel energy profile and a
+deviation-from-blurred-background profile both report the performers as
+spanning the entire 6000px frame, because the dark wings either side read the
+same as a body does.
+
+  file        performers span     file        performers span
+  DSCF1627     250 .. 4750        DSCF1754     400 .. 3450
+  DSCF1653     550 .. 5750        DSCF1780    1850 .. 5350
+  DSCF1708     700 .. 5100        DSCF1481     300 .. 5350
+  DSCF1716     600 .. 5500
+
+The width is that span plus 3% either side, the height follows from 16:9, and
+the bottom edge sits on the stage lip so the audience silhouettes stay out.
+Where a frame has vertical slack left over it takes black ceiling rather than
+rows of heads.
 
 The banner pair
 ---------------
