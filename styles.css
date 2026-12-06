@@ -1714,10 +1714,10 @@ html[data-page="about"] .page-hero::before {
    lives on the schedule banner below. */
 html[data-page="events"] .page-hero::before {
   background-image:
-    linear-gradient(180deg, rgba(16, 15, 13, 0.8) 0%, rgba(16, 15, 13, 0) 24%),
-    linear-gradient(90deg, rgba(16, 15, 13, 0.86) 0%, rgba(16, 15, 13, 0.5) 45%, rgba(16, 15, 13, 0.12) 100%),
-    url("images/ds-dec-2026/web/cluster.jpg");
-  background-position: center, center, 50% 48%;
+    linear-gradient(180deg, rgba(16, 15, 13, 0.7) 0%, rgba(16, 15, 13, 0) 26%),
+    linear-gradient(90deg, rgba(16, 15, 13, 0.72) 0%, rgba(16, 15, 13, 0.4) 42%, rgba(16, 15, 13, 0.08) 100%),
+    url("images/ds-dec-2026/web/banner-events.jpg");
+  background-position: center, center, 50% 42%;
 }
 
 /* The schedule banner is the scuffle, and it dissolves: one moment of it
