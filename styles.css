@@ -1711,12 +1711,49 @@ html[data-page="schedule"] .page-hero::before {
     url("images/ds-2026/web/dscf6218.jpg");
   background-position: center, center, 65% 50%;
 }
+/* The events banner holds one moment of the December Dancers Symposium under
+   two lighting states and dissolves between them. The two files are cut from
+   one crop box (see images/ds-dec-2026/README.txt), so the wall and the floor
+   line sit still and only the dancers move.
+
+   The second image rides on ::after with the same gradients over it, so the
+   headline keeps its contrast all the way through the dissolve rather than
+   only at one end of it. */
 html[data-page="events"] .page-hero::before {
   background-image:
     linear-gradient(180deg, rgba(16, 15, 13, 0.8) 0%, rgba(16, 15, 13, 0) 24%),
     linear-gradient(90deg, rgba(16, 15, 13, 0.86) 0%, rgba(16, 15, 13, 0.5) 45%, rgba(16, 15, 13, 0.12) 100%),
-    url("images/ds-2026/web/dscf6345.jpg");
-  background-position: center, center, 60% 52%;
+    url("images/ds-dec-2026/web/banner-a.jpg");
+  background-position: center, center, 50% 46%;
+}
+
+html[data-page="events"] .page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--night-2);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-image:
+    linear-gradient(180deg, rgba(16, 15, 13, 0.8) 0%, rgba(16, 15, 13, 0) 24%),
+    linear-gradient(90deg, rgba(16, 15, 13, 0.86) 0%, rgba(16, 15, 13, 0.5) 45%, rgba(16, 15, 13, 0.12) 100%),
+    url("images/ds-dec-2026/web/banner-b.jpg");
+  background-position: center, center, 50% 46%;
+  opacity: 0;
+  animation: ds-dissolve 16s ease-in-out infinite;
+}
+
+/* Long holds, short crossings: it should read as the stage lights changing
+   during a number, not as a slideshow hurrying through two pictures. */
+@keyframes ds-dissolve {
+  0%, 44%   { opacity: 0; }
+  56%, 94%  { opacity: 1; }
+  100%      { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-page="events"] .page-hero::after { animation: none; opacity: 0; }
 }
 html[data-page="booking"] .page-hero::before {
   background-image:
