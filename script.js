@@ -1048,7 +1048,37 @@
     // finished playing, so nothing moves while the visitor is watching it.
     function release() {
       var hero = inner.closest(".hero");
-      var settled = function () { if (strip.parentNode) strip.parentNode.removeChild(strip); };
+      var settled = function () {
+        if (!strip.parentNode) return;
+        var drop = function () {
+          if (strip.parentNode) strip.parentNode.removeChild(strip);
+        };
+
+        // Taking the space back in one frame moves the headline, the
+        // tagline and the buttons down together, because the hero centres
+        // its column. Waiting for the bloom to finish did not fix that; it
+        // only moved the jolt to a second and a half later, when the
+        // visitor has stopped watching the animation and started reading.
+        // So the space is given back over a third of a second, which reads
+        // as the page settling rather than as something breaking.
+        if (window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return drop();
+        }
+
+        var ease = "0.36s cubic-bezier(0.2, 0.7, 0.2, 1)";
+        strip.style.overflow = "hidden";
+        strip.style.height = strip.getBoundingClientRect().height + "px";
+        void strip.offsetWidth;                       // flush, so it animates
+        strip.style.transition =
+          "height " + ease + ", margin-top " + ease + ", padding " + ease;
+        strip.style.minHeight = "0";
+        strip.style.height = "0";
+        strip.style.marginTop = "0";
+        strip.style.paddingTop = "0";
+        strip.style.paddingBottom = "0";
+        window.setTimeout(drop, 420);
+      };
       var armed = document.documentElement.classList.contains("bloom-armed");
       if (armed && hero && !hero.classList.contains("bloom-done")) {
         var watch = new MutationObserver(function () {
