@@ -55,8 +55,8 @@ The banner pair
 
 banner-a.jpg (DSCF1616) and banner-b.jpg (DSCF1617) are the same moment under
 two lighting states, and the SCHEDULE page crossfades between them. The events
-banner is cluster.jpg, held still. They are cut
-from ONE rectangle so the stage does not slide under the dissolve:
+banner is banner-events.jpg, the fan solo, held still. The two scuffle files
+are cut from ONE rectangle so the stage does not slide under the dissolve:
 
   1. both levelled by their own angle, above
   2. DSCF1617 registered onto DSCF1616 by phase correlation -- it sat about
