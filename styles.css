@@ -938,8 +938,14 @@ tbody tr:hover { background: #FCE8EC; }
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--gray-100);
-  aspect-ratio: 3 / 2;
+  /* Per gallery, because the shape that suits a photograph is the shape the
+     event was. A stage holds its performers in a long line and 3:2 cannot
+     take the whole of one without cutting the ends off it. */
+  aspect-ratio: var(--slide-ratio, 3 / 2);
 }
+
+/* A gallery shot across a stage rather than around a room. */
+.gallery-group--wide { --slide-ratio: 16 / 9; }
 .carousel__slide img {
   width: 100%;
   height: 100%;
@@ -1704,35 +1710,34 @@ html[data-page="about"] .page-hero::before {
     url("images/ds-2026/web/wushu-31.jpg");
   background-position: center, center, 60% 50%;
 }
-html[data-page="schedule"] .page-hero::before {
-  background-image:
-    linear-gradient(180deg, rgba(16, 15, 13, 0.8) 0%, rgba(16, 15, 13, 0) 24%),
-    linear-gradient(90deg, rgba(16, 15, 13, 0.88) 0%, rgba(16, 15, 13, 0.5) 45%, rgba(16, 15, 13, 0.15) 100%),
-    url("images/ds-dec-2026/web/fans-aloft.jpg");
-  background-position: center, center, 65% 50%;
-}
-/* The events banner holds one moment of the December Dancers Symposium under
-   two lighting states and dissolves between them. The two files are cut from
-   one crop box (see images/ds-dec-2026/README.txt), so the wall and the floor
-   line sit still and only the dancers move.
-
-   The second image rides on ::after with the same gradients over it, so the
-   headline keeps its contrast all the way through the dissolve rather than
-   only at one end of it. */
-/* Lighter on the left than the other banners. The moment this picture is
-   here for is a spotlight finding one dancer at the left of the stage, and
-   the standard scrim — 86% black exactly there — put him out. It is pulled
-   back to 0.62 and made to fade sooner, which still carries the headline
-   because the headline is large, pale and has its own shadow. */
+/* Events: the embrace at the end of the fan piece, held still. The dissolve
+   lives on the schedule banner below. */
 html[data-page="events"] .page-hero::before {
   background-image:
     linear-gradient(180deg, rgba(16, 15, 13, 0.8) 0%, rgba(16, 15, 13, 0) 24%),
-    linear-gradient(90deg, rgba(16, 15, 13, 0.62) 0%, rgba(16, 15, 13, 0.34) 38%, rgba(16, 15, 13, 0.1) 100%),
+    linear-gradient(90deg, rgba(16, 15, 13, 0.86) 0%, rgba(16, 15, 13, 0.5) 45%, rgba(16, 15, 13, 0.12) 100%),
+    url("images/ds-dec-2026/web/cluster.jpg");
+  background-position: center, center, 50% 48%;
+}
+
+/* The schedule banner is the scuffle, and it dissolves: one moment of it
+   under two lighting states, the second of which is a spotlight finding a
+   dancer at stage left. The two files are cut from one crop box (see
+   images/ds-dec-2026/README.txt), so the wall and the floor line hold still
+   and only the dancers move.
+
+   Scrimmed much lighter than the other banners. The standard 86% black down
+   the left edge is exactly where that spotlight is, and it put it out. The
+   headline is large and pale and carries at this weight. */
+html[data-page="schedule"] .page-hero::before {
+  background-image:
+    linear-gradient(180deg, rgba(16, 15, 13, 0.62) 0%, rgba(16, 15, 13, 0) 26%),
+    linear-gradient(90deg, rgba(16, 15, 13, 0.5) 0%, rgba(16, 15, 13, 0.26) 38%, rgba(16, 15, 13, 0.06) 100%),
     url("images/ds-dec-2026/web/banner-a.jpg");
   background-position: center, center, 50% 46%;
 }
 
-html[data-page="events"] .page-hero::after {
+html[data-page="schedule"] .page-hero::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1741,20 +1746,20 @@ html[data-page="events"] .page-hero::after {
   background-repeat: no-repeat;
   background-size: cover;
   /* The same deckled mask ::before wears. Without it the second picture is
-     a plain rectangle, and the banner changes shape as it dissolves. */
+     a plain rectangle and the banner changes shape as it dissolves. */
   -webkit-mask: var(--banner-mask) center top / max(100%, 1100px) 100% no-repeat;
   mask: var(--banner-mask) center top / max(100%, 1100px) 100% no-repeat;
   background-image:
-    linear-gradient(180deg, rgba(16, 15, 13, 0.8) 0%, rgba(16, 15, 13, 0) 24%),
-    linear-gradient(90deg, rgba(16, 15, 13, 0.62) 0%, rgba(16, 15, 13, 0.34) 38%, rgba(16, 15, 13, 0.1) 100%),
+    linear-gradient(180deg, rgba(16, 15, 13, 0.62) 0%, rgba(16, 15, 13, 0) 26%),
+    linear-gradient(90deg, rgba(16, 15, 13, 0.5) 0%, rgba(16, 15, 13, 0.26) 38%, rgba(16, 15, 13, 0.06) 100%),
     url("images/ds-dec-2026/web/banner-b.jpg");
   background-position: center, center, 50% 46%;
   opacity: 0;
   animation: ds-dissolve 16s ease-in-out infinite;
 }
 
-/* Long holds, short crossings: it should read as the stage lights changing
-   during a number, not as a slideshow hurrying through two pictures. */
+/* Long holds, short crossings: the stage lights changing during a number,
+   not a slideshow hurrying between two pictures. */
 @keyframes ds-dissolve {
   0%, 44%   { opacity: 0; }
   56%, 94%  { opacity: 1; }
@@ -1762,7 +1767,7 @@ html[data-page="events"] .page-hero::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-page="events"] .page-hero::after { animation: none; opacity: 0; }
+  html[data-page="schedule"] .page-hero::after { animation: none; opacity: 0; }
 }
 html[data-page="booking"] .page-hero::before {
   background-image:
