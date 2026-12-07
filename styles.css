@@ -946,6 +946,13 @@ tbody tr:hover { background: #FCE8EC; }
 
 /* A gallery shot across a stage rather than around a room. */
 .gallery-group--wide { --slide-ratio: 16 / 9; }
+
+/* A slide whose picture is not the gallery's shape. The group photograph
+   is a phone frame and its faces run from the very top of it to the very
+   bottom, so a 16:9 crop cannot hold them all however it is placed. It
+   sits inside the slide at its own shape instead, on the slide's own
+   background, rather than losing the back row. */
+.carousel__slide--whole img { object-fit: contain; }
 .carousel__slide img {
   width: 100%;
   height: 100%;
