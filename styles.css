@@ -3351,3 +3351,42 @@ html.gallery-lock { overflow: hidden; }
   .practice__line { flex-direction: column; gap: 0.05rem; }
   .practice__rel { font-size: 1rem; align-self: flex-start; padding-top: 0.15rem; }
 }
+
+
+/* ---------- Banners on a monitor ------------------------------------------
+
+   The hero's height stops growing at 560px, so the wider the screen the
+   flatter the band gets and the less of the photograph survives. Measured
+   on the live page: at 1400px the band is 2.83:1 and keeps 80% of the
+   picture's height; at 2560 it is 4.54:1 and keeps 50%; at 3440, 37%. The
+   composition collapses into a slot.
+
+   Above 1600px the height follows the width instead, which holds the band
+   near 3.2:1 across the usual monitor sizes. And the 2000px files were
+   being stretched -- 1.27x at 2560, 1.71x at 3440 -- so the three banner
+   photographs have 3200px versions, served only here where they are
+   wanted. Everything narrower keeps the smaller file.
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1600px) {
+  .page-hero { min-height: clamp(560px, 31vw, 860px); }
+
+  html[data-page="schedule"] .page-hero::before {
+    background-image:
+      linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
+      linear-gradient(90deg, rgba(16, 15, 13, 0.34) 0%, rgba(16, 15, 13, 0.16) 36%, rgba(16, 15, 13, 0.02) 100%),
+      url("images/ds-dec-2026/web/banner-a@2x.jpg");
+  }
+  html[data-page="schedule"] .page-hero::after {
+    background-image:
+      linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
+      linear-gradient(90deg, rgba(16, 15, 13, 0.34) 0%, rgba(16, 15, 13, 0.16) 36%, rgba(16, 15, 13, 0.02) 100%),
+      url("images/ds-dec-2026/web/banner-b@2x.jpg");
+  }
+  html[data-page="events"] .page-hero::before {
+    background-image:
+      linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
+      linear-gradient(90deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0.22) 40%, rgba(16, 15, 13, 0.03) 100%),
+      url("images/ds-dec-2026/web/banner-events@2x.jpg");
+  }
+}
