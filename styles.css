@@ -1734,7 +1734,7 @@ html[data-page="schedule"] .page-hero::before {
     linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
     linear-gradient(90deg, rgba(16, 15, 13, 0.34) 0%, rgba(16, 15, 13, 0.16) 36%, rgba(16, 15, 13, 0.02) 100%),
     url("images/ds-dec-2026/web/banner-a.jpg");
-  background-position: center, center, 50% 58%;
+  background-position: center, center, 50% 82%;
 }
 
 html[data-page="schedule"] .page-hero::after {
@@ -1753,7 +1753,7 @@ html[data-page="schedule"] .page-hero::after {
     linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
     linear-gradient(90deg, rgba(16, 15, 13, 0.34) 0%, rgba(16, 15, 13, 0.16) 36%, rgba(16, 15, 13, 0.02) 100%),
     url("images/ds-dec-2026/web/banner-b.jpg");
-  background-position: center, center, 50% 58%;
+  background-position: center, center, 50% 82%;
   opacity: 0;
   animation: ds-dissolve 9s ease-in-out infinite;
 }
@@ -1839,7 +1839,10 @@ html[data-page="contact"] .page-hero::before {
   html[data-page="schedule"] .page-hero::before,
   html[data-page="schedule"] .page-hero::after {
     background-size: cover, cover, auto 115%;
-    background-position: center, center, 10% 58%;
+    /* Hard left and all the way down. Anywhere else on a phone and the
+       spotlit dancer is either off the side or behind the headline, and
+       the ceiling vent comes into the top of the frame. */
+    background-position: center, center, 0% 100%;
   }
   html[data-page="events"] .page-hero::before {
     background-position: center, center, 20% 92%;
