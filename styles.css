@@ -954,11 +954,16 @@ tbody tr:hover { background: #FCE8EC; }
    Rather than pad it, the slide itself narrows: 4:3 at three quarters of
    the width, which comes out at exactly the height of every other slide in
    the row, so the picture fills its frame with nothing cropped and nothing
-   left over. The 0.75 is 9/16 divided by 3/4 -- change one ratio and it has
-   to change too. */
+   left over.
+
+   Written as the same min() the other slides use with both terms scaled,
+   not as calc(min(...) * 0.75): inside calc the percentage resolved against
+   a different box and the slide came out 420px against their 526, which is
+   a taller slide, not a narrower one. The 0.75 is 9/16 over 3/4, so it
+   moves if either ratio does. */
 .carousel__slide.carousel__slide--whole {
   --slide-ratio: 4 / 3;
-  flex-basis: calc(min(560px, 82%) * 0.75);
+  flex-basis: min(420px, 61.5%);
 }
 .carousel__slide img {
   width: 100%;
