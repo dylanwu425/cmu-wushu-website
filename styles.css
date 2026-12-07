@@ -1734,7 +1734,7 @@ html[data-page="schedule"] .page-hero::before {
     linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
     linear-gradient(90deg, rgba(16, 15, 13, 0.34) 0%, rgba(16, 15, 13, 0.16) 36%, rgba(16, 15, 13, 0.02) 100%),
     url("images/ds-dec-2026/web/banner-a.jpg");
-  background-position: center, center, 50% 82%;
+  background-position: center, center, 50% 94%;
 }
 
 html[data-page="schedule"] .page-hero::after {
@@ -1753,7 +1753,7 @@ html[data-page="schedule"] .page-hero::after {
     linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
     linear-gradient(90deg, rgba(16, 15, 13, 0.34) 0%, rgba(16, 15, 13, 0.16) 36%, rgba(16, 15, 13, 0.02) 100%),
     url("images/ds-dec-2026/web/banner-b.jpg");
-  background-position: center, center, 50% 82%;
+  background-position: center, center, 50% 94%;
   opacity: 0;
   animation: ds-dissolve 9s ease-in-out infinite;
 }
