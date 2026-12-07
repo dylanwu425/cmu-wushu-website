@@ -956,14 +956,18 @@ tbody tr:hover { background: #FCE8EC; }
    the row, so the picture fills its frame with nothing cropped and nothing
    left over.
 
-   Written as the same min() the other slides use with both terms scaled,
-   not as calc(min(...) * 0.75): inside calc the percentage resolved against
-   a different box and the slide came out 420px against their 526, which is
-   a taller slide, not a narrower one. The 0.75 is 9/16 over 3/4, so it
-   moves if either ratio does. */
+   Its height is taken from the row and its width follows from its own
+   ratio, rather than being worked out from the others' flex-basis. Two
+   attempts at that arithmetic -- calc(min(560px, 82%) * 0.75), then the
+   same min() with both terms scaled -- each came out a different height
+   from the row, because a percentage flex-basis does not resolve where you
+   expect. Stretching to the row's height needs no arithmetic and cannot
+   drift. */
 .carousel__slide.carousel__slide--whole {
   --slide-ratio: 4 / 3;
-  flex-basis: min(420px, 61.5%);
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: auto;
 }
 .carousel__slide img {
   width: 100%;
