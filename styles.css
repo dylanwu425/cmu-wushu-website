@@ -952,7 +952,9 @@ tbody tr:hover { background: #FCE8EC; }
    bottom, so a 16:9 crop cannot hold them all however it is placed. It
    sits inside the slide at its own shape instead, on the slide's own
    background, rather than losing the back row. */
-.carousel__slide--whole img { object-fit: contain; }
+/* Two classes deep on purpose: .carousel__slide img sets cover on the very
+   next line, at the same specificity, and would win on order. */
+.carousel__slide.carousel__slide--whole img { object-fit: contain; }
 .carousel__slide img {
   width: 100%;
   height: 100%;
