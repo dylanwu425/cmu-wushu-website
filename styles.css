@@ -1819,7 +1819,12 @@ html[data-page="contact"] .page-hero::before {
   .page-hero { min-height: 340px; }
   /* The right-hand padding here was holding the text clear of the brushed
      page name, which has gone with it. */
-  .page-hero::before { background-size: cover, cover, auto 115%; }
+  /* Scaled off the height rather than cover: on a narrow screen cover takes
+     a wide stage photograph down to its middle few metres. ::after has to
+     be told the same thing, or the dissolving banner changes size halfway
+     through the crossing. */
+  .page-hero::before,
+  .page-hero::after { background-size: cover, cover, auto 115%; }
 }
 
 /* --------------------------------------------------------------------------
