@@ -1717,10 +1717,20 @@ html[data-page="events"] .page-hero::before {
     linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
     linear-gradient(90deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0.22) 40%, rgba(16, 15, 13, 0.03) 100%),
     url("images/ds-dec-2026/web/banner-events.jpg");
-  background-position: center, center, 50% 92%;
+  background-position: center, center, 20% 92%;
 }
 
-/* The schedule banner is the scuffle, and it dissolves: one moment of it
+/* Anchored left, not centred, and that matters in the middle of the range.
+   The band is wider than the 2.25:1 photograph on a big screen, so `cover`
+   scales by width and the whole width is shown; but between roughly 760 and
+   1050px -- a half-screen window, a small laptop -- the band is NARROWER
+   than the photograph, `cover` scales by height instead, and the sides are
+   cropped. Centred, that cropping took the spotlit dancer out of the
+   picture on exactly the sizes nobody checks. Anchored at 0% he survives
+   it, and on the wide sizes where nothing is cropped horizontally the
+   anchor costs nothing.
+
+   The schedule banner is the scuffle, and it dissolves: one moment of it
    under two lighting states, the second of which is a spotlight finding a
    dancer at stage left. The two files are cut from one crop box (see
    images/ds-dec-2026/README.txt), so the wall and the floor line hold still
@@ -1734,7 +1744,7 @@ html[data-page="schedule"] .page-hero::before {
     linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
     linear-gradient(90deg, rgba(16, 15, 13, 0.34) 0%, rgba(16, 15, 13, 0.16) 36%, rgba(16, 15, 13, 0.02) 100%),
     url("images/ds-dec-2026/web/banner-a.jpg");
-  background-position: center, center, 50% 94%;
+  background-position: center, center, 0% 94%;
 }
 
 html[data-page="schedule"] .page-hero::after {
@@ -1753,7 +1763,7 @@ html[data-page="schedule"] .page-hero::after {
     linear-gradient(180deg, rgba(16, 15, 13, 0.46) 0%, rgba(16, 15, 13, 0) 28%),
     linear-gradient(90deg, rgba(16, 15, 13, 0.34) 0%, rgba(16, 15, 13, 0.16) 36%, rgba(16, 15, 13, 0.02) 100%),
     url("images/ds-dec-2026/web/banner-b.jpg");
-  background-position: center, center, 50% 94%;
+  background-position: center, center, 0% 94%;
   opacity: 0;
   animation: ds-dissolve 9s ease-in-out infinite;
 }
