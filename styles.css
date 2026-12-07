@@ -1832,8 +1832,13 @@ html[data-page="contact"] .page-hero::before {
      it: the spotlit dancer disappeared from the schedule banner entirely
      and the soloist was half out of the events one. So on a narrow screen
      the window sits left instead of centre. */
+  /* Written at this specificity on purpose. The page rules above are
+     html[data-page=...] .page-hero::after, and a bare .page-hero::after in
+     here loses to them -- which is how the second picture kept its own
+     background-size and changed scale halfway through the dissolve. */
   html[data-page="schedule"] .page-hero::before,
   html[data-page="schedule"] .page-hero::after {
+    background-size: cover, cover, auto 115%;
     background-position: center, center, 10% 58%;
   }
   html[data-page="events"] .page-hero::before {
