@@ -956,19 +956,22 @@ tbody tr:hover { background: #FCE8EC; }
    the row, so the picture fills its frame with nothing cropped and nothing
    left over.
 
-   Its height is taken from the row and its width follows from its own
-   ratio, rather than being worked out from the others' flex-basis. Two
-   attempts at that arithmetic -- calc(min(560px, 82%) * 0.75), then the
-   same min() with both terms scaled -- each came out a different height
-   from the row, because a percentage flex-basis does not resolve where you
-   expect. Stretching to the row's height needs no arithmetic and cannot
-   drift. */
-.carousel__slide.carousel__slide--whole {
-  --slide-ratio: 4 / 3;
-  flex: 0 0 auto;
-  align-self: stretch;
-  width: auto;
-}
+   Cropping the sides to make it fit cannot work, and the numbers say why:
+   the faces occupy 89% of the width and 89% of the height, leaving 437px
+   of spare at the left and 8px at the right. Holding them all at 16:9
+   would need 4800px of width and the frame has 4032 -- and taking the
+   sides off makes the picture taller in proportion, not wider.
+
+   So it keeps the row's slide and sits inside it at its own shape. Three
+   goes at a narrower slide all failed: two different arithmetic routes
+   from the others' flex-basis each landed on a different height, because
+   a percentage flex-basis does not resolve against the box you expect,
+   and stretching to the row's height collapsed the slide to 30px, because
+   aspect-ratio will not derive a width from a stretched cross size.
+
+   Two classes deep: .carousel__slide img sets cover a line below at the
+   same specificity and would otherwise win on order. */
+.carousel__slide.carousel__slide--whole img { object-fit: contain; }
 .carousel__slide img {
   width: 100%;
   height: 100%;
