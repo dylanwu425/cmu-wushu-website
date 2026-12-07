@@ -1825,6 +1825,20 @@ html[data-page="contact"] .page-hero::before {
      through the crossing. */
   .page-hero::before,
   .page-hero::after { background-size: cover, cover, auto 115%; }
+
+  /* Both of these banners have their subject near the left of the stage,
+     and a phone shows a narrow window of a wide photograph. Centred, that
+     window lands on the middle of the group and leaves the subject outside
+     it: the spotlit dancer disappeared from the schedule banner entirely
+     and the soloist was half out of the events one. So on a narrow screen
+     the window sits left instead of centre. */
+  html[data-page="schedule"] .page-hero::before,
+  html[data-page="schedule"] .page-hero::after {
+    background-position: center, center, 10% 58%;
+  }
+  html[data-page="events"] .page-hero::before {
+    background-position: center, center, 20% 92%;
+  }
 }
 
 /* --------------------------------------------------------------------------
