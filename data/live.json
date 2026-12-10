@@ -1,7 +1,15 @@
 {
   "_comment": "Written by scripts/update_events.py from the club calendar. Do not edit by hand: change the calendar, or the stats in event-extras.json, and it will be regenerated.",
   "practices": [],
-  "events": [],
+  "events": [
+    {
+      "title": "Wushu End Of Semester Social",
+      "start": "2026-12-09T19:00:00-05:00",
+      "end": "2026-12-09T22:00:00-05:00",
+      "allDay": false,
+      "location": "6405 Bartlett St"
+    }
+  ],
   "stats": {
     "years": 4,
     "performances": 18,
