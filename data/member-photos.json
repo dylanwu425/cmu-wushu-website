@@ -73,16 +73,5 @@
       ],
       "zoom": 1.0
     }
-  },
-  "Sasa Pancoast": {
-    "_why": "Her one upload is a full-body shot; this crops to head and shoulders like the other cards. zoom 2.0 is the most it takes before the crop has to be scaled up.",
-    "informal": {
-      "photo": 1,
-      "focus": [
-        0.47,
-        0.13
-      ],
-      "zoom": 2.0
-    }
   }
 }

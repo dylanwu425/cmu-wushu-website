@@ -61,6 +61,7 @@ without consent), run this again, and push.
 """
 
 import csv
+import datetime
 import glob
 import html
 import json
@@ -179,6 +180,72 @@ LEADING_YEAR = re.compile(
     r"|freshman|frosh|sophomore|junior|senior|master'?s?|grad(?:uate)?|phd)\s+(.+)$", re.I)
 
 
+# People write the year they graduate ("2030", "ChemE 2030", "ECE/2030/CIT")
+# about as often as they write where they are now ("Freshman"). The cards all
+# read the second way, so a class year is turned into one. This is worked out
+# from today's date, so re-running the script each semester moves everyone up.
+GRAD_YEAR = re.compile(r"\b(20[2-4]\d)\b")
+CLASS_OF = re.compile(r"(?i)\bclass\s+of\b|\bc/o\b")
+
+
+def academic_year(today=None):
+    """The year the current academic year started: August 2026 to July 2027
+    are both the 2026 academic year."""
+    today = today or datetime.date.today()
+    return today.year if today.month >= 7 else today.year - 1
+
+
+def class_of(year, today=None):
+    """'2030' -> 'Freshman', for the academic year we are in now. None if
+    that is not a year we can place."""
+    try:
+        left = int(year) - academic_year(today)
+    except (TypeError, ValueError):
+        return None
+    if left <= 0:
+        return "Alum"
+    return {1: "Senior", 2: "Junior", 3: "Sophomore"}.get(left, "Freshman")
+
+
+# One spelling per standing, so "1st Year Masters" and "1st-year master's"
+# do not sit on the page as if they were different things. Matched on the
+# whole piece only: a piece that says anything else is left as typed.
+CANONICAL_YEAR = {}
+for _spellings, _shown in [
+    (("freshman", "frosh", "firstyear", "1styear"), "Freshman"),
+    (("sophomore", "secondyear", "2ndyear"), "Sophomore"),
+    (("junior", "thirdyear", "3rdyear"), "Junior"),
+    (("senior", "fourthyear", "4thyear"), "Senior"),
+    (("fifthyear", "5thyear"), "Fifth year"),
+    (("firstyearmasters", "1styearmasters", "firstyearmaster",
+      "1styearmaster"), "First-year master\u2019s"),
+    (("secondyearmasters", "2ndyearmasters", "secondyearmaster",
+      "2ndyearmaster"), "Second-year master\u2019s"),
+    (("masters", "master", "grad", "graduate", "gradstudent"), "Master\u2019s"),
+    (("phd", "doctoral", "phdstudent"), "PhD"),
+    (("alum", "alumni", "alumnus", "alumna"), "Alum"),
+]:
+    for _s in _spellings:
+        CANONICAL_YEAR[_s] = _shown
+
+
+def canonical_year(bit):
+    """'1st Year Masters' and "1st-year master's" both become
+    'First-year master\u2019s'. None when the piece is not a standing."""
+    key = re.sub(r"[^a-z0-9]", "", (bit or "").lower())
+    return CANONICAL_YEAR.get(key)
+
+
+def split_grad_year(bit):
+    """Pull a class year out of a piece that also says something else, so
+    'ChemE 2030' becomes ['ChemE', '2030'] and can be tidied like the rest."""
+    m = GRAD_YEAR.search(bit)
+    if not m:
+        return [bit]
+    rest = CLASS_OF.sub("", bit[:m.start()] + " " + bit[m.end():]).strip(" \u00b7,/|-")
+    return ([rest] if rest else []) + [m.group(1)]
+
+
 def school_year(text):
     """How far through school a line like 'Freshman · Social Work' says they
     are, as a number. 0 when it does not say."""
@@ -191,9 +258,10 @@ def school_year(text):
 def tidy_meta(*parts):
     """Join whatever the form or members-extra.json gives into one line:
     'Social Work/Freshman/University of Pittsburgh' becomes
-    'Social Work · Freshman · University of Pittsburgh', and 'Junior', 'BXA',
-    'CMU' becomes 'Junior · BXA'. Only separators are tidied; nothing is
-    reordered, because the free-text field can hold anything."""
+    'Freshman · Social Work · University of Pittsburgh', and 'Junior', 'BXA',
+    'CMU' becomes 'Junior · BXA'. A class year becomes the year someone is
+    in, so 'ChemE 2030' becomes 'Freshman · ChemE'. Beyond that only
+    separators are tidied, because the free-text field can hold anything."""
     bits = []
     for part in parts:
         text = (part or "").strip()
@@ -216,11 +284,15 @@ def tidy_meta(*parts):
                 pieces = [lead.group(1), lead.group(2)] if lead else [text]
             if school:
                 pieces.append(school)
-        for bit in pieces:
-            bit = bit.strip()
-            if bit and not HOME_SCHOOL.match(bit) and \
-               bit.lower() not in [b.lower() for b in bits]:
-                bits.append(bit)
+        for piece in pieces:
+            for bit in split_grad_year(piece.strip()):
+                bit = bit.strip()
+                if GRAD_YEAR.fullmatch(bit):
+                    bit = class_of(bit) or bit
+                bit = canonical_year(bit) or bit
+                if bit and not HOME_SCHOOL.match(bit) and \
+                   bit.lower() not in [b.lower() for b in bits]:
+                    bits.append(bit)
     # Year first, whatever order they wrote it in, so every card reads the
     # same way: "Freshman · Social Work · University of Pittsburgh".
     for i, bit in enumerate(bits):
